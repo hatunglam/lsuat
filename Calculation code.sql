@@ -54,7 +54,7 @@ update ebao_ls.liam a
 commit;
 
 BEGIN
-    prc_calc_liam_adj_uat_v2(
+    prc_calc_lb_cuvl235_adj_uat_v2(
         p_input_table             => 'ebao_ls.liam',
         p_output_table            => 'ebao_ls.liam',
         p_anniversary_year        => 5,
