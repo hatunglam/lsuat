@@ -1,4 +1,4 @@
-CREATE OR REPLACE PROCEDURE prc_calc_lb_cuvl235_adj_uat_v2(
+CREATE OR REPLACE PROCEDURE prc_calc_lb_cuvl235_adj_uat_v3(
     p_input_table             IN VARCHAR2,
     p_output_table            IN VARCHAR2 DEFAULT 'USER_ACT.LB_CUVL235',
     p_anniversary_year        IN PLS_INTEGER,
