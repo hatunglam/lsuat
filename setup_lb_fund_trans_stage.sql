@@ -9,7 +9,7 @@
 
 BEGIN
     EXECUTE IMMEDIATE '
-        CREATE TABLE ebao_ls.lb_fund_trans_stage (
+        CREATE TABLE ebao_ls.lb_fund_trans_stage_liam (
             trans_id                NUMBER,
             policy_id               NUMBER,
             pricing_effective_date  DATE,
@@ -30,7 +30,7 @@ END;
 BEGIN
     EXECUTE IMMEDIATE '
         CREATE INDEX ebao_ls.lb_ft_stage_idx1
-        ON ebao_ls.lb_fund_trans_stage (
+        ON ebao_ls.lb_fund_trans_stage_liam (
             policy_id,
             pricing_effective_date
         )';
@@ -45,7 +45,7 @@ END;
 BEGIN
     EXECUTE IMMEDIATE '
         CREATE INDEX ebao_ls.lb_ft_stage_idx2
-        ON ebao_ls.lb_fund_trans_stage (
+        ON ebao_ls.lb_fund_trans_stage_liam (
             deal_time
         )';
 EXCEPTION
@@ -59,7 +59,7 @@ END;
 BEGIN
     EXECUTE IMMEDIATE '
         CREATE INDEX ebao_ls.lb_ft_stage_idx3
-        ON ebao_ls.lb_fund_trans_stage (
+        ON ebao_ls.lb_fund_trans_stage_liam (
             policy_id,
             deal_time
         )';
@@ -76,7 +76,7 @@ END;
   The upper bound is exclusive and therefore is 01-Nov-2026.
 */
 
-INSERT /*+ append */ INTO ebao_ls.lb_fund_trans_stage (
+INSERT /*+ append */ INTO ebao_ls.lb_fund_trans_stage_liam (
     trans_id,
     policy_id,
     pricing_effective_date,
@@ -124,5 +124,5 @@ WHERE ft.fund_code = 'UV02'
 COMMIT;
 
 SELECT COUNT(*) AS staged_transaction_rows
-FROM ebao_ls.lb_fund_trans_stage;
+FROM ebao_ls.lb_fund_trans_stage_liam;
 

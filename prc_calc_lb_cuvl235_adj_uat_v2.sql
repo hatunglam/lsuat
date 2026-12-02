@@ -1,4 +1,5 @@
-CREATE OR REPLACE PROCEDURE prc_calc_lb_cuvl235_adj_uat_v3(
+CREATE OR REPLACE PROCEDURE prc_calc_lb_cuvl235_adj_uat_v4(
+    
     p_input_table             IN VARCHAR2,
     p_output_table            IN VARCHAR2 DEFAULT 'USER_ACT.LB_CUVL235',
     p_anniversary_year        IN PLS_INTEGER,
@@ -385,7 +386,7 @@ USING (
                        ELSE 0
                    END
                ) AS guarantee_units
-        FROM ebao_ls.lb_fund_trans_stage ft
+        FROM ebao_ls.lb_fund_trans_stage_liam ft
         JOIN ebao_ls.t_capital_distri_type cdt
           ON cdt.distri_type = ft.distri_type
         JOIN contracts c
@@ -598,3 +599,6 @@ WHEN MATCHED THEN UPDATE SET
         'Updated rows: ' || l_rows
     );
 END;
+
+
+
