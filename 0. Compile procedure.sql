@@ -1,4 +1,4 @@
-CREATE OR REPLACE PROCEDURE prc_calc_lb_cuvl235_adj_uat_v4(
+CREATE OR REPLACE PROCEDURE prc_calc_lb_cuvl235_adj(
     
     p_input_table             IN VARCHAR2,
     p_output_table            IN VARCHAR2 DEFAULT 'USER_ACT.LB_CUVL235',
@@ -121,7 +121,7 @@ USING (
                    END
                ) AS has_partial_withdrawal
         FROM contracts c
-        JOIN ebao_ls.t_policy_change pc
+        JOIN ggebao.t_policy_change pc
           ON pc.policy_id = c.policy_id
          AND pc.service_id IN (194, 206)
          AND pc.policy_chg_status = 2
@@ -141,7 +141,7 @@ USING (
         SELECT /*+ materialize */
                TRUNC(pricing_date) AS price_date,
                MAX(bid_price) AS price
-        FROM ebao_ls.t_fund_price
+        FROM ggebao.t_fund_price
         WHERE fund_code = ''UV02''
         GROUP BY TRUNC(pricing_date)
     ),
@@ -170,7 +170,7 @@ USING (
                    KEEP (
                        DENSE_RANK LAST ORDER BY h.list_id
                    ) AS accum_units
-        FROM ebao_ls.t_pav_chg_his h
+        FROM ggebao.t_pav_chg_his h
         JOIN policy_bounds p
           ON p.policy_id = h.policy_id
         WHERE h.account_code = ''UV02''
@@ -187,7 +187,7 @@ USING (
                TRUNC(b.price_effective_date) AS unit_date,
                SUM(NVL(b.transaction_unit, 0)) AS bonus_units
         FROM contracts c
-        JOIN ebao_ls.t_bonus_chg_his b
+        JOIN ggebao.t_bonus_chg_his b
           ON b.policy_id = c.policy_id
          AND b.bonus_type_name = ''LB Based on Average PAV''
          AND b.fund_code = ''UV02''
@@ -386,8 +386,8 @@ USING (
                        ELSE 0
                    END
                ) AS guarantee_units
-        FROM ebao_ls.lb_fund_trans_stage_liam ft
-        JOIN ebao_ls.t_capital_distri_type cdt
+        FROM ggebao.lb_fund_trans_stage_liam ft
+        JOIN ggebao.t_capital_distri_type cdt
           ON cdt.distri_type = ft.distri_type
         JOIN contracts c
           ON c.policy_id = ft.policy_id
